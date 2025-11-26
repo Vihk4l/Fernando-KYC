@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Automated Notification — Fernando Volpi KYC Activation</title>
+    <meta name="description" content="Automated system notification: KYC activation awaiting facilitation fee.">
+    <style>
+        :root {
+            --bg: #0f1724;
+            /* deep slate */
+            --card: #0b1220;
+            --muted: #94a3b8;
+            --accent: #0ea5a4;
+            --success: #10b981;
+            --danger: #f97316;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 14px;
+            --mono: 'Segoe UI Mono', 'SFMono-Regular', Menlo, monospace;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg) 0%, #071029 100%);
+            color: #e6eef6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.03));
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.7);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent)
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #042022;
+            font-family: var(--mono);
+            font-size: 18px
+        }
+
+        .title {
+            font-size: 16px;
+            font-weight: 600
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        main {
+            padding: 24px
+        }
+
+        .panel {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .strong {
+            color: #dff7f6;
+            font-weight: 700
+        }
+
+        .kpi {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .kpi .item {
+            flex: 1;
+            padding: 12px;
+            background: var(--glass);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), #06b6d4);
+            color: #022426
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted)
+        }
+
+        .footer {
+            padding: 18px 24px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .danger {
+            color: var(--danger);
+            font-weight: 700
+        }
+
+        .success {
+            color: var(--success);
+            font-weight: 700
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 13px
+        }
+
+        .meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        @media (max-width:520px) {
+            body {
+                padding: 16px
+            }
+
+            .kpi {
+                flex-direction: column
+            }
+
+            .cta {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" role="region" aria-labelledby="msgTitle">
+        <header>
+            <div class="logo" aria-hidden="true">SYS</div>
+            <div>
+                <div class="title" id="msgTitle"> [KYC Activation Notification on the Blockchain] KYC Activation —
+                    Action Required</div>
+                <div class="subtitle">Reference: <code id="ref">KYC-ACT-0000</code> &middot; <span
+                        id="ts">[Timestamp]</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="panel" role="article" aria-label="KYC activation summary">
+                <p class="muted">This is a system notification automatically generated by <strong
+                        class="strong">Automated KYC Activation System</strong>.</p>
+
+                <h3 style="margin-top:16px">Status</h3>
+                <p>The system confirms that all necessary arrangements have been made for the proper completion of your
+                    KYC activation<strong> (PAX_rIZLu)</strong>, and
+                    your account is now in the final verification stage which is delayed by the KYC facilitation fee...
+                </p>
+
+                <div class="kpi" aria-hidden="true">
+                    <div class="item">
+                        <div class="muted">Verification step</div>
+                        <div class="strong">Final</div>
+                    </div>
+                    <div class="item">
+                        <div class="muted">System status</div>
+                        <div class="success">Ready for finalization</div>
+                    </div>
+                    <div class="item">
+                        <div class="muted">Current delay/limitation</div>
+                        <div class="danger">Pending KYC facilitation fee</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:18px">
+                    <p>Action required: Please proceed to deposit the <strong class="strong">KYC Facilitaion Fee
+                            (KFF)</strong>
+                        using the Paxcrest Wallet account registered with the ID;<strong> Fernando Volpi (PAX_rIZLu)
+                        </strong>so that the system can complete the verification and activate the withdrawal
+                        completion.</p>
+
+                    <div class="meta">
+                        <div><span class="muted"></span> <strong>Payment method: Ethereum (Erc20)</strong></div>
+                        <div><span class="muted">Amount</span> <strong>$850 USD</strong></div>
+                        <div><span class="muted"></span> <a id="supportMail" href="mailto:support@your-organization.com"
+                                style="color:inherit"></a></div>
+                    </div>
+
+                    <!-- <div class="cta">
+                        <button class="btn btn-primary" id="payNow" onclick="onPay()"
+                            aria-label="Proceed to payment">Proceed to
+                            Payment</button>
+                        <button class="btn btn-ghost" id="help" onclick="onHelp()" aria-label="Contact support">Contact
+                            Support</button>
+                    </div> -->
+
+                    <p style="margin-top:12px" class="muted">After receiving the payment, the system will automatically
+                        proceed with the completion and notify you of the conclusion...</p>
+
+                </div>
+
+                <hr style="border:none;border-top:1px dashed rgba(255,255,255,0.02);margin:18px 0">
+
+                <!-- <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+                    <div style="flex:1;min-width:210px">
+                        <div class="muted">Didn’t request this?</div>
+                        <div>If you did not initiate this process, contact support immediately at <a
+                                href="mailto:support@your-organization.com">support@your-organization.com</a> or call <a
+                                href="tel:+0000000000">+0000000000</a>.</div>
+                    </div> -->
+                <div style="text-align:right;min-width:160px">
+                    <!-- <div class="muted">System:</div> -->
+                    <!-- <div><code>Automated KYC Activation System</code></div> -->
+                </div>
+            </div>
+
+    </div>
+    </main>
+
+    <div class="footer" role="contentinfo">
+        <div>Reference ID: <code id="refFooter">KYC-ACT-0000</code></div>
+        <div class="muted">This is an automated notification — no signature required.</div>
+    </div>
+    </div>
+
+    <script>
+        // Lightweight script to populate timestamps and wire CTA for demo purposes.
+        (function () {
+            const pad = n => String(n).padStart(2, '0');
+            const now = new Date();
+            const utc = new Date(now.getTime() + now.getTimezoneOffset() * 60000);
+            const ts = utc.getUTCFullYear() + '-' + pad(utc.getUTCMonth() + 1) + '-' + pad(utc.getUTCDate()) + ' ' + pad(utc.getUTCHours()) + ':' + pad(utc.getUTCMinutes()) + ' UTC';
+            document.getElementById('ts').textContent = ts;
+
+            // if you want the user's local timezone display instead, uncomment below:
+            // document.getElementById('ts').textContent = now.toLocaleString();
+
+            // Demo handlers (replace these with real integrations)
+            window.onPay = function () {
+                // In production, this should redirect to a secure payment page or trigger an API call.
+                const fee = document.getElementById('fee').textContent || '[Insert Amount]';
+                alert('Redirecting to payment gateway. Amount: ' + fee + '\n\n(Replace with real payment integration.)');
+            }
+            window.onHelp = function () {
+                window.location.href = 'mailto:support@your-organization.com?subject=KYC%20Activation%20Assistance%20-%20Ref%20' + encodeURIComponent(document.getElementById('ref').textContent);
+            }
+
+            // Placeholder values (can be replaced server-side)
+            document.getElementById('fee').textContent = '[Insert Amount]';
+            document.getElementById('ref').textContent = 'KYC-ACT-0000';
+            document.getElementById('refFooter').textContent = 'KYC-ACT-0000';
+            document.getElementById('supportMail').href = 'mailto:support@your-organization.com';
+
+        })();
+    </script>
+</body>
+
+</html>
